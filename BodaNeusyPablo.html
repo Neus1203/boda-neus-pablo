@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neus &amp; Pablo · Nuestra boda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Libre+Caslon+Text:ital,wght@0,400;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* Plan: papelería de la invitación llevada a la web. Blanco, tinta negra, línea oliva
+   del mosaico del sobre y tarjeta crema del monograma. Portada con la composición
+   asimétrica de la invitación (familias en las esquinas, nombres al centro). */
+:root{
+  --paper:#FFFFFF;
+  --ink:#141414;
+  --ink-soft:#5A5A55;
+  --olive:#8C8F5E;      /* línea del mosaico */
+  --cream:#F2EED8;      /* tarjeta del monograma */
+  --line:#E3E2DA;
+  --logo:#5C594E;       /* color del logo */
+  --display:"Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --body:"Libre Caslon Text", "Baskerville", Georgia, serif;
+  --script:"Pinyon Script", "Snell Roundhand", cursive;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:1px solid var(--olive);outline-offset:4px}
+
+/* Mosaico del sobre (dos baldosas alternas, línea oliva) */
+.tiles{
+  --t:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%238C8F5E' stroke-width='1'%3E%3Cg%3E%3Crect x='8' y='8' width='44' height='44'/%3E%3Crect x='12' y='12' width='36' height='36'/%3E%3Cpath d='M30 18a6 6 0 0 1 6 6a6 6 0 0 1 6 6a6 6 0 0 1-6 6a6 6 0 0 1-6 6a6 6 0 0 1-6-6a6 6 0 0 1-6-6a6 6 0 0 1 6-6a6 6 0 0 1 6-6z'/%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3Cg transform='translate(60 60)'%3E%3Crect x='8' y='8' width='44' height='44'/%3E%3Crect x='12' y='12' width='36' height='36'/%3E%3Cpath d='M30 18a6 6 0 0 1 6 6a6 6 0 0 1 6 6a6 6 0 0 1-6 6a6 6 0 0 1-6 6a6 6 0 0 1-6-6a6 6 0 0 1-6-6a6 6 0 0 1 6-6a6 6 0 0 1 6-6z'/%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3Cg transform='translate(90 30)'%3E%3Cpath d='M0 -16 Q5 -5 16 0 Q5 5 0 16 Q-5 5 -16 0 Q-5 -5 0 -16z'/%3E%3Cpath d='M0 -8 L8 0 L0 8 L-8 0z'/%3E%3Cpath d='M-20 -20 q6 2 6 8 M20 -20 q-6 2 -6 8 M-20 20 q6 -2 6 -8 M20 20 q-6 -2 -6 -8'/%3E%3C/g%3E%3Cg transform='translate(30 90)'%3E%3Cpath d='M0 -16 Q5 -5 16 0 Q5 5 0 16 Q-5 5 -16 0 Q-5 -5 0 -16z'/%3E%3Cpath d='M0 -8 L8 0 L0 8 L-8 0z'/%3E%3Cpath d='M-20 -20 q6 2 6 8 M20 -20 q-6 2 -6 8 M-20 20 q6 -2 6 -8 M20 20 q-6 -2 -6 -8'/%3E%3C/g%3E%3C/svg%3E");
+  background-image:var(--t);background-size:96px 96px;background-position:center;
+}
+
+/* Navegación */
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1080px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:24px}
+.mono-sm{display:block;padding:8px 0;flex:none;line-height:0}
+.logo{fill:var(--logo);width:30px;height:38px}
+.logo-hero{width:clamp(80px,12vw,110px);height:clamp(100px,15vw,138px);margin:0 auto 24px;display:block}
+.logo-foot{width:52px;height:65px;display:block;margin:0 auto 10px}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav ul a{display:block;padding:16px 0;text-decoration:none;font-family:var(--display);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap}
+nav ul a:hover{color:var(--ink)}
+
+/* Portada: composición de la invitación */
+.hero{max-width:1080px;margin:0 auto;padding:40px 16px 56px}
+.sheet{position:relative;border:1px solid var(--line);padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:36px;min-height:min(70vh,520px)}
+.center{grid-column:1 / -1;grid-row:1;align-self:center;justify-self:center;text-align:center}
+h1{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(34px,6.4vw,64px);line-height:1.02;margin:0;text-wrap:balance}
+h1 .and{font-family:var(--body);font-style:italic;text-transform:none;font-size:.32em;vertical-align:.4em;margin:0 .3em}
+.date-big{font-family:var(--display);font-size:clamp(18px,2.4vw,22px);letter-spacing:.12em;margin:14px 0 0;font-variant-numeric:lining-nums}
+.invite{grid-column:1 / -1;grid-row:2;justify-self:center;text-align:center;max-width:620px;margin:0}
+.invite p{font-family:var(--display);font-style:italic;font-size:clamp(22px,3vw,28px);line-height:1.35;margin:0;text-wrap:balance}
+.invite .cta{margin-top:22px}
+.count{display:flex;justify-content:center;gap:clamp(20px,5vw,48px);list-style:none;padding:0;margin:28px 0 0}
+.count li{display:flex;flex-direction:column;align-items:center}
+.count b{font-family:var(--display);font-weight:400;font-size:clamp(28px,4.5vw,40px);line-height:1;font-variant-numeric:tabular-nums lining-nums}
+.count span{font-family:var(--display);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-top:6px}
+
+/* Banda de mosaico con la tarjeta del monograma */
+.band{height:220px;position:relative;display:grid;place-items:center;border-block:1px solid var(--line)}
+.card-mono{background:var(--cream);width:180px;height:124px;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.08);transform:rotate(-8deg)}
+.card-mono span{font-family:var(--script);font-size:54px;color:#55573A;line-height:1;letter-spacing:-.18em;padding-right:.18em}
+
+/* Secciones */
+main{max-width:1080px;margin:0 auto;padding:0 16px}
+section{display:grid;grid-template-columns:220px 1fr;gap:32px;padding:64px 0;border-bottom:1px solid var(--line);scroll-margin-top:56px}
+section:last-child{border-bottom:0}
+.sec-head h2{text-wrap:balance;line-height:1.6;font-family:var(--display);font-weight:500;font-size:15px;letter-spacing:.24em;text-transform:uppercase;margin:6px 0 0}
+.sec-body{max-width:620px}
+.sec-body p{margin:0 0 1em}
+.lead{font-family:var(--display);font-size:24px;line-height:1.5;font-style:italic}
+
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.timeline li:first-child{padding-top:0}
+.timeline li:last-child{border-bottom:0}
+.timeline time{font-family:var(--display);font-size:20px;font-variant-numeric:tabular-nums lining-nums;line-height:1.3}
+.timeline h3{margin:0;font-family:var(--display);font-weight:500;font-size:14px;letter-spacing:.2em;text-transform:uppercase;line-height:1.9}
+.timeline p{margin:2px 0 0;color:var(--ink-soft)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:6px}
+.card .tag{font-family:var(--display);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--olive)}
+.card h3{margin:0;font-family:var(--display);font-weight:400;font-size:24px;line-height:1.25}
+.card p{margin:0;color:var(--ink-soft);font-size:15px}
+.card .parking{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px}
+.card .parking span{display:block;font-family:var(--display);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--olive);margin-bottom:2px}
+.card .parking a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--olive);white-space:nowrap}
+.card a.link{margin-top:auto;padding-top:12px;font-size:14px;text-decoration:none;border-bottom:1px solid var(--olive);align-self:flex-start}
+
+.sub{font-family:var(--display);font-weight:500;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--olive);margin:32px 0 4px}
+.sitios{list-style:none;margin:0;padding:0}
+.sitios li{padding:18px 0;border-bottom:1px solid var(--line);display:grid;gap:2px}
+.sitios li:last-child{border-bottom:0}
+.sitios .tag{font-family:var(--display);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.sitios h4{margin:0;font-family:var(--display);font-weight:400;font-size:22px;line-height:1.3}
+.sitios p{margin:0;color:var(--ink-soft);font-size:15px}
+.sitios .link{justify-self:start;margin-top:6px;font-size:14px;text-decoration:none;border-bottom:1px solid var(--olive)}
+.dress{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:8px 0 24px}
+.dress>div{background:var(--cream);padding:22px 24px}
+.dress .tag{display:block;font-family:var(--display);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+.dress p{margin:0!important}
+.zona-txt{color:var(--ink-soft);font-size:15px;margin:6px 0 0!important}
+.nota{background:var(--cream);padding:22px 24px;margin-top:28px}
+.nota p:last-child{margin-bottom:0}
+.firma{font-family:var(--display);font-style:italic;font-size:26px;margin-top:1.4em!important}
+.iban{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--cream);padding:18px 22px;margin-top:8px}
+.iban code{font-family:var(--display);letter-spacing:.08em;font-size:17px;word-break:break-all;font-variant-numeric:lining-nums}
+.btn-line{background:transparent;border:1px solid var(--ink);color:var(--ink);padding:8px 16px;font-family:var(--display);font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.btn-line:hover{background:var(--ink);color:#fff}
+
+details{border-bottom:1px solid var(--line);padding:16px 0}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-family:var(--display);font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--olive)}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--ink-soft)}
+
+/* Confirmación sobre el mosaico */
+.rsvp{padding:72px 16px;border-top:1px solid var(--line)}
+.rsvp-card{background:#fff;max-width:560px;margin:0 auto;padding:48px clamp(24px,5vw,48px);text-align:center}
+.cita{margin:0 auto 32px;padding-bottom:36px;border-bottom:1px solid var(--line);max-width:460px}
+.rsvp .cita-t{font-family:var(--display);font-style:italic;font-size:clamp(26px,4vw,34px);color:var(--ink);margin:0}
+.cita blockquote{margin:14px 0 0;font-family:var(--display);font-style:italic;font-size:18px;line-height:1.55;color:var(--ink-soft);text-wrap:balance}
+.rsvp .cita-a{margin:12px 0 0;font-family:var(--display);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
+.rsvp h2{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(26px,4vw,34px);margin:0;line-height:1.15}
+.rsvp p{margin:14px 0 0;color:var(--ink-soft)}
+.cta{display:inline-block;margin-top:26px;padding:14px 30px;background:var(--cream);color:var(--ink);text-decoration:none;font-family:var(--display);font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+.cta:hover{background:#E6DFBF}
+.rsvp small{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:0;font-size:16px}
+.rsvp small .contact-lbl{flex-basis:100%;font-family:var(--display);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft)}
+.rsvp small a{text-decoration:none;border-bottom:1px solid var(--olive);font-variant-numeric:lining-nums}
+.rsvp small b{font-weight:400;font-family:var(--display);letter-spacing:.06em;margin-right:4px}
+
+footer{text-align:center;padding:40px 16px 48px;color:var(--ink-soft);font-size:13px;font-family:var(--display);letter-spacing:.2em;text-transform:uppercase}
+footer .script{font-family:var(--script);font-size:40px;letter-spacing:-.15em;text-transform:none;color:var(--ink);display:block;line-height:1.2}
+
+.todo{white-space:nowrap;background:#F4EFC9;color:#6A5F25;padding:1px 8px;font-family:var(--body);font-style:normal;font-size:.8em;letter-spacing:0;text-transform:none}
+
+@media (max-width:720px){
+  .sheet{grid-template-columns:1fr;min-height:0;gap:28px}
+  section{grid-template-columns:1fr;gap:14px;padding:48px 0}
+  .timeline li{grid-template-columns:84px 1fr;gap:14px}
+  .band{height:170px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="190 170 545 680"><path d="M707.81,240.55c7.36,4.19,20.25-12.43,18.12-28.28-.5-18.04-13.15-31.12-30.86-34.53-15.32-2.95-34.87,1.03-48.13,9.36-2.25,1.41-4.32,3.09-6.39,4.77-12.69,10.3-23.73,20.46-33.98,33.25-9.4,11.74-17.77,24.28-25.14,37.38-14.67,26.09-25.32,54.24-33.55,82.96-7.79,27.18-13.41,56.51-18.48,84.31l-15.93,9.65-17.48-83.08c-5.47-25.98-9.57-51.32-10.5-77.68l-1.61-45.51c-.49-13.77,8.16-27.54,1.67-31.99-2.84-1.94-7.33.06-8.9,2.63-7.1,11.64-12.79,24.14-18.1,36.68-5.37,12.7-10.27,25.61-14.67,38.68-3.09,9.19-6.01,18.48-8.16,27.95l-15.76,69.41c-7.67,33.76-13.99,66.44-24.59,100.04-14.14,44.78-33.84,97.98-72.84,123.35-12.08,7.86-25.91,12.43-40.28,10.56-18.88-2.45-33.03-16.76-37.41-35.14-14.02-58.81,27.97-132.33,75.32-125.88,10.46,1.43,18.87,10.03,21.59,19.24,3.03,10.24.14,21.41-7.87,28.56-3.15,2.81-4.19,7.29-1.76,10.11,2.43,2.81,7.6,3.1,10.89.5,11.46-9.04,16.38-23.79,13.36-38.78-2.6-12.91-12.28-24.78-26.32-29.95-15.91-5.71-32.57-3.89-48.3,2.71-18.32,7.68-33.73,21-44.66,37.53-23.25,35.12-29.14,91.75,4.15,123.77,15.09,14.52,34.8,21.92,55.77,19.61,11.94-1.32,23.45-5.53,33.77-11.61,49.68-29.46,74.48-92.06,87.38-147.2l17.07-85.73c6.76-33.95,13.35-66.22,24.8-99.74,1.1,42.47,4.79,83.9,16.13,124.91l15.83,57.23c-26.28,32.02-40.41,68.67-28.61,109.07,7.72,22.12,27.9,37.64,51.27,37.62,11.54,0,21.99-4.65,27.52-14.74,3.65-6.65-3.12-15.68-10.27-10.5-1.39,1.01-2.16,2.63-3.08,4.08-5.85,9.16-17.45,10.37-26.83,6.36-10.24-4.38-17.8-13.79-21.63-24.24-3.83-10.46-4.26-21.9-3.11-32.98,2.06-19.93,9.11-39.33,20.35-55.92,8.21,25.73,14.83,52.06,19.32,78.7.41,2.41,4.35,4.73,6.51,4.41,2.67-.39,5.64-2.64,6.36-5.3.17-.62.22-1.27.27-1.91,1.25-16.63,2.56-33.26,3.85-49.89v-.15c1.78-22.83,3.73-44.96,7.21-67.3,21.76-11.87,44.62-17.28,69.82-17.4-32.38,52.36-39.9,100.79-44.87,160.45l-6.79,81.55c-4.89,58.7-24.12,147.96-89.53,156.84-42.34,5.75-70.98-27.51-72.97-69.6-.97-20.59,1.07-40.52,9.15-59.53,11.62-27.32,34.61-50.68,64.8-47.91,14.43,1.32,26.45,10.63,30.57,24.05,6.12,19.93-1.04,44.92-19.66,45.95-3.53.2-7.26,3.37-7.48,6.12-.35,4.23,3.15,8.16,7.55,8.47,9.95.71,18.32-4.93,24.5-12.42,17.11-20.73,14.89-54.91-4.81-71.32-29.48-24.56-72.3-11.88-98.64,15.92-8.52,8.99-15.08,18.95-21.04,29.67-19.85,35.74-18.7,81.76,3.65,115.62,17.34,26.26,44.99,39.7,76.35,36.98,49.98-4.35,84.87-41.49,104.32-86.46,21.46-49.63,23.77-98.52,26.87-151.54,5.78,3.83,11.29,6.13,17.11,6.75,15.83,1.92,29.7-2.12,43.57-9.07,21.03-10.54,37.08-26.79,46.8-48.08,11.21-24.56,14.56-56.47,5.87-82.68-4-12.06-10.55-22.32-18.8-31-12.13-12.76-27.96-22.07-44.79-28.58,5.35-5.84,11.98-11.58,18.9-16.04l8.79.96c2.87.31,3.78-5.11,3.62-7.04-.32-3.92-5.02-6.33-8.47-6.71-6.79-.75-13.51,3.27-19.12,6.6-4.25,2.53-8.34,5.33-12.22,8.4-1.99,1.58-3.93,3.23-5.81,4.95-.94.86-1.86,1.73-2.77,2.62-.39.38-2.28,2.79-2.72,2.75-26.85-2.25-53.8,4.24-79.88,15.14,5.68-31.02,13.63-62.87,24.46-92.28,0,0,13.81-33.07,13.81-33.07,9.4-22.51,23.32-45.18,39.72-63.47,16.5-18.4,41.32-38.57,67.66-36.11,9.45.88,19.32,5.23,22.51,14.88,4.1,12.36-8.47,25.36-3.31,28.3ZM351.2,473.59c1.34,11.95-3.12,25.33-14.44,30.39,8.26-10.08,13.16-18.85,11.62-31.52-1.14-9.45-6.83-19.03-16.38-25.09,11.62,3.85,17.99,15.39,19.2,26.21ZM231.29,574.92c-3.13-11.68-5.44-23.37-6.63-35.48-.9-9.15,1.93-19.34,4.46-28.53,8.06-29.37,29.43-52.95,57.25-64.36,10.73-4.4,21.77-6.11,33.09-4.28l-23.43,3.08c-12.8,6.07-23.79,13.81-32.51,25.25-24.76,32.5-37.61,81.15-20.12,119.15,5.72,12.42,16.97,17.95,28.23,24.94-18.32-5.75-35.1-20.22-40.34-39.78ZM498.75,713.56c-4.93,4.92-11.76,9.39-18.64,5.87,3.86-1.94,10.29-2.2,13.71-4.71,18.26-13.32,19.99-44.49,5.99-64.63,17.29,16.67,15.54,46.88-1.07,63.47ZM470.73,543.18c.13,25.68,9.82,50.75,35.7,55.94,10.79,3.53,22.21-.71,27.34-11.36,8.18-6.02,3.15,11.68-16.05,13.82-6.68.75-14.99.1-21.14-3.05-10.17-5.23-19.06-12.69-24.15-22.75-17.34-34.22-2.89-78.97,21.32-108.43.81,1.57,1.42,3.51,1.62,5.21-15.37,20.85-23.97,45.03-24.64,70.63ZM531.8,465.32l-8.41,92.71c-5.26-24.44-9.83-46.65-16.78-69.82-24.22-80.69-41.77-137.69-40.34-224.72.04-2.41-.9-4.21-1.95-4.69-2.16-1-3.98.7-4.41,1.81-15.61,40.42-24.21,81.68-32.3,124.26l-12.64,66.53c-10.15,53.41-38.14,127.43-87.62,153.91,9.33-8.56,18.37-15.99,26.09-25.89,11.71-15.02,20.79-30.94,28.28-48.76,15.79-37.57,26.9-75.79,35.6-115.65l18.21-83.34c7.34-33.61,17.5-64.97,31.66-96.13,4.56-10.04,8.49-19.36,14.41-28.17-1.12,8.61-3.58,16.4-3.71,24.78-.96,60.7,8.49,114.24,22.13,173.08,1.79,8.52,3.59,17.05,5.38,25.57,3.22,15.28,6.43,30.57,9.65,45.85.95,4.52,1.9,9.03,2.85,13.55.52,2.45.57,5.42,2.44,7.31,1.8,1.82,4.65,1.41,5.04-1.49,0,0,7.15-54.38,7.15-54.38l2.06-.31-2.8,23.97ZM516.81,455.89l10.16-8.15-4.7,31.66-5.46-23.52ZM623.84,413.03l6.04-6.16c9.08-9.68,25.6-20.04,36.17-19.92.95.01,2.08,2.12,2.28,2.77-3.19-.18-8.37-.5-10.73.95-9.48,5.81-18.57,12.74-25.23,22.67,18.37,7.2,35.38,14.95,48.89,28.25,35.17,34.64,30.19,96.28-2.33,132.77-18.24,20.47-56.43,39.23-81.09,25.33-3.36-1.89-5.38-5.83-4.57-8.83,9.15,17.27,37.27,13.61,54.63,1.94,21.62-14.53,36.42-43.98,39.48-69.94,1.87-15.85,2-30.98-1.87-46.47-7.01-28.08-27.7-50.11-55.97-58.68-13.38,17.59-21.03,36.42-26.32,57.64-8.3,33.26-12.78,66.11-14.96,100.24l-4.41,68.99c-2.84,44.51-12.42,92.15-35.19,130.13-23.74,39.6-65.92,68.18-112.5,58.54-17.79-3.68-32.34-14.4-43.05-29.16-31.46-43.32-22.88-101.38,13.99-140.75,9.93-10.61,21.51-19.62,35.76-22.88-14.61,7.75-25.87,17.52-34.28,31.42-10.45,17.27-16.54,35.66-17.81,55.92-.89,14.28-.98,28.13,2.53,41.98,5.46,21.6,18.41,40.61,38.98,49.98,35.2,16.04,75.56-.43,96.81-33.1,27.41-42.16,34.12-95.31,38.2-145.55l5.14-63.34c2.41-29.65,6.03-58.07,13.61-86.65,7.13-26.9,19.01-50.4,34.52-75.15-13.6-1.81-27.94,1.08-41.15,4.25-8.3,1.99-16.48,4.51-24.46,7.54-13.69,5.21-26.73,11.75-38.49,20.45-.23.17-.88.79-.94,1.08,0,0-1.48-5.31-1.48-5.31,6.76-4,13.1-8.19,20.18-11.67,19.65-9.65,40.46-18.16,62.42-20.37,6.15-.62,12.35-.78,18.53-.43,2.07.12,6.62,1.3,8.69,1.52ZM610.79,563.4c-4.66-4.6-10.21-3.5-15.67.71,3.01-32.4,7.47-63.31,15.89-94.31,4.47-16.45,12.27-30.84,20.96-45.51,18.85,5.85,32.68,19.3,41.5,36.75,23.48,46.48.78,123.33-46.06,134.7-8.79,2.13-17.6,2.94-26.18-2.84-2.55-1.72-3.49-7.03-2.44-9.39,3.5-7.84,11.75-5.92,13.96-11.67.83-2.14-.32-6.82-1.96-8.44ZM603.52,566.61c.96-.02,2.92.87,3.56,1.3,2.8,1.85-7.72,4.45-12.92,11.01-.7-5.66,4.78-12.25,9.36-12.31ZM689.21,190.89c-20.15-1.25-38.81,7.3-54.03,20.32-41.86,35.81-66.29,90.34-81.49,142.19-5.28,18.02-9.46,36.36-12.73,54.86-.15.87-.31,1.74-.46,2.61-.82,4.75-1.72,13.66-1.72,13.66l-4.36,1.94c.99-5.86,5.87-29.67,7.07-35.49,2.39-11.65,5.2-23.21,8.43-34.66,14.8-52.59,37.1-104.27,75.96-143.65,11.24-11.4,22.92-20.11,38.01-25.85,23.54-8.95,50.92-2.18,55.39,19.87,1.67,8.25.09,16.76-3.48,23.7,1.56-8.18,3.59-16.15-.38-23.53-5.09-9.47-15.18-15.28-26.22-15.96Z"/></symbol></svg>
+
+<nav aria-label="Secciones">
+  <div class="nav-in">
+    <a class="mono-sm" href="#inicio" aria-label="Inicio"><svg class="logo"><use href="#logo"/></svg></a>
+    <ul id="nav"></ul>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="sheet">
+    <div class="center">
+      <svg class="logo logo-hero" role="img" aria-label="Monograma N y P"><use href="#logo"/></svg>
+      <h1 id="names"></h1>
+      <p class="date-big" id="date-num"></p>
+      <ul class="count" id="count" aria-label="Cuenta atrás"></ul>
+    </div>
+    <div class="invite"><p id="invite"></p><a class="cta" id="hero-rsvp" href="#confirmar">Confirmar asistencia</a></div>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<div class="rsvp" id="confirmar">
+  <div class="rsvp-card">
+    <div class="cita">
+      <p class="cita-t">Y que sea para siempre.</p>
+      <blockquote>«Quien no se decide a querer para siempre, es difícil que pueda amar de veras un solo día».</blockquote>
+      <p class="cita-a">Papa Francisco · Amoris Laetitia, 319</p>
+    </div>
+    <div id="rsvp-btn"></div>
+    <small id="rsvp-contact"></small>
+  </div>
+</div>
+
+<footer>
+  <svg class="logo logo-foot" aria-hidden="true"><use href="#logo"/></svg>
+  <span id="foot"></span>
+</footer>
+
+<script>
+/* =====================================================================
+   TODO EL CONTENIDO DE LA WEB ESTÁ AQUÍ.
+   Si dejas algo vacío ("") aparece marcado como "Por completar".
+   ===================================================================== */
+const BODA = {
+  novia: "Neus Lozoya",
+  novio: "Pablo de Quadras",
+
+  fecha: "2027-05-15",       // AAAA-MM-DD
+  hora: "12:00",             // hora de la ceremonia (para la cuenta atrás)
+
+  // Texto de la portada
+  invitacion: "Bienvenidos al día más increíble de nuestras vidas",
+
+  historia: [
+    "Barcelona y Valencia. Dos ciudades, dos familias, unidas por el Mediterráneo.",
+    "Nuestros caminos se cruzaron en Fourvenues, aunque la casualidad quiso que pasaran unos cuantos meses antes de que nos fijáramos el uno en el otro. Bueno, para ser sinceros, fue Neus quien empezó a mirar a Pablo con otros ojos...",
+    "Si nos hubieran dicho entonces que acabaríamos aquí, seguramente nos habríamos reído. Nos llevamos unos cuantos años, venimos de ciudades diferentes y, al principio, ni nosotros mismos ni nuestros amigos y familiares habríamos imaginado que acabaríamos celebrando todos juntos nuestro matrimonio. Pero ya sabemos que el amor tiene sus propios planes y, sin darnos cuenta, encontramos en el otro justo aquello que nos complementaba.",
+    "Llevamos Barcelona y Valencia muy dentro, y nos encanta mantener nuestras raíces, nuestras costumbres y nuestras tradiciones. Tenemos debilidad por las Fallas, por Sant Jordi, por las reuniones con amigos, por la familia y por todo aquello que nos hace sentir en casa.",
+    "Y hay casualidades que nos gusta pensar que no son tan casuales. Siempre hemos sentido que, de alguna manera, la madre de Neus tuvo algo que ver en que nuestros caminos se cruzaran. Nos gusta pensar que Pablo llegó a su vida como un pequeño regalo, como alguien que venía a cuidarla y a hacerla feliz.",
+    "Y aquí estamos, unos cuantos años después, preparando uno de los días más bonitos de nuestra vida y con muchísimas ganas de compartirlo con todos vosotros.",
+    "Porque, al final, nacimos en el Mediterráneo, cada uno desde una orilla, pero fue en Valencia donde empezó nuestra historia.",
+    "¡Qué suerte la nuestra!"
+  ],
+
+  programa: [
+    { hora: "12:00 h", titulo: "Ceremonia", texto: "Iglesia de San José de la Montaña. Os animamos a llegar media hora antes para acompañar a Pablo mientras espera a la novia." },
+    { hora: "Después", titulo: "Celebración", texto: "Bus desde la iglesia hasta Mas de Lucía (unos 40-45 minutos) y ¡a celebrarlo!" },
+    { hora: "00:00", titulo: "Fin de fiesta", texto: "Buses de vuelta con varios horarios." }
+  ],
+
+  lugares: [
+    { tipo: "Ceremonia", nombre: "Iglesia de San José de la Montaña", direccion: "Av. de Sant Josep de la Muntanya, 15, Extramurs, 46008 València", mapa: "https://maps.app.goo.gl/HZB9gZ6Kvu8grD4K6",
+      parking: "Si venís en coche, muy cerca está el Parking Santa María Micaela: 6,50 € las 24 horas.", parkingMapa: "https://www.google.com/maps/search/?api=1&query=Parking+Santa+Mar%C3%ADa+Micaela%2C+Valencia" },
+    { tipo: "Celebración", nombre: "Mas de Lucía", direccion: "Camí la Ralla, La Vilavella (Castellón)", mapa: "https://maps.app.goo.gl/Y8ZbJvxjsd7L4EmP7",
+      parking: "Hay espacio de sobra para aparcar en la propia masía." }
+  ],
+  transporte: [
+    "Entre la iglesia y la masía hay unos 45 km, unos 40-45 minutos en coche.",
+    "Organizaremos transporte para que podáis disfrutar del día sin preocuparos: traslado desde la iglesia hasta la masía y buses de vuelta tras la celebración, con varios horarios."
+  ],
+
+  alojamientoTexto: "Como muchos venís desde Barcelona y otras ciudades, os lo contamos con tiempo: reservando pronto os podéis ahorrar un dinerito. Sois totalmente libres de alojaros donde mejor os encaje. Aquí van algunas recomendaciones por zonas.",
+  alojamientoZonas: [
+    { zona: "Botànic / La Petxina · cerca de la iglesia", texto: "", hoteles: [
+      { nombre: "Hotel Kramer", texto: "Una opción que nos gusta mucho por ubicación y relación calidad-precio. Está muy bien comunicado y relativamente cerca de la iglesia." },
+      { nombre: "Parker The Urban Flats", texto: "Apartamentos ideales para los que queráis compartir y alojaros varios juntos." },
+      { nombre: "Hotel Líbere Valencia Jardín Botánico", texto: "Muy buena ubicación, cerca de la zona de la ceremonia." },
+      { nombre: "You & Company Quart Boutique", texto: "Hotel pequeño y céntrico, buena opción para estar cerca de la iglesia y del centro." },
+      { nombre: "easyHotel Valencia Ciutat Vella", texto: "Una alternativa más sencilla para quienes busquéis algo práctico y económico." }
+    ]},
+    { zona: "Pío XII / Campanar", texto: "Esta zona también puede ser muy buena opción. Está bien comunicada con el centro y tiene hoteles y apartamentos cómodos, especialmente si venís en grupo.", hoteles: [
+      { nombre: "PÍO XII Apartments Valencia", texto: "Apartamentos, una opción muy cómoda para compartir entre amigos o familia." },
+      { nombre: "Apartamentos Plaza Picasso", texto: "Muy buena alternativa si preferís apartamento y queréis alojaros varios juntos." },
+      { nombre: "Hotel Turia Valencia", texto: "Hotel cómodo y bien situado, junto a la zona de Campanar y relativamente cerca del centro." },
+      { nombre: "Hotel NH Valencia Center", texto: "Una opción algo más completa, muy bien ubicada para moveros tanto hacia el centro como hacia el resto de la ciudad." }
+    ]},
+    { zona: "Cortes Valencianas / Palacio de Congresos", texto: "Esta zona está un poco más alejada de la iglesia, pero tiene hoteles grandes, buenas comunicaciones y puede ser especialmente cómoda para quienes vengáis en coche o prefiráis alojaros en un hotel.", hoteles: [
+      { nombre: "Hotel ILUNION Valencia 3", texto: "Hotel de 3 estrellas, cómodo y con muy buena conexión. Una opción interesante por relación calidad-precio." },
+      { nombre: "Sercotel Sorolla Palace", texto: "Hotel grande y cómodo, justo en la zona de Cortes Valencianas." },
+      { nombre: "Hotel Eurostars Gran Valencia", texto: "Otra buena opción en la zona, especialmente si encontráis una buena tarifa reservando con antelación." },
+      { nombre: "Meliá Valencia", texto: "Una opción algo más premium, para quienes queráis daros un pequeño homenaje durante el fin de semana 🤭" }
+    ]}
+  ],
+  alojamientoNota: [
+    "Los hoteles y apartamentos del centro o de Ciutat Vella también son súper buena opción, aunque para aparcar el coche es un poco más complicado.",
+    "Valencia es muy cómoda para moverse en taxi y las distancias son cortas. Como la ceremonia es por la mañana, os recomendamos llegar el viernes por la noche o, si no, preparaos para madrugar el sábado.",
+    "Si tenéis dudas sobre las zonas cuando estéis mirando, ¡preguntadnos!"
+  ],
+
+  // Qué ver y dónde comer en Valencia (zona: barrio; texto: una línea)
+  queVer: [
+    { nombre: "Catedral, el Micalet y la Plaza de la Virgen", zona: "Ciutat Vella", texto: "El corazón de la ciudad. Si subís al Micalet, las vistas merecen cada escalón." },
+    { nombre: "La Lonja y el Mercado Central", zona: "Ciutat Vella", texto: "La Lonja es Patrimonio de la Humanidad y el mercado está justo enfrente. Mejor por la mañana: el mercado cierra los domingos." },
+    { nombre: "Barrio del Carmen y las Torres de Serranos", zona: "Ciutat Vella", texto: "Calles estrechas, murales y terrazas. Las torres eran una de las antiguas puertas de la muralla." },
+    { nombre: "Jardín del Turia y Ciudad de las Artes y las Ciencias", zona: "Antiguo cauce", texto: "Un parque de 9 km donde antes pasaba el río. Recorredlo a pie o en bici hasta los edificios de Calatrava." },
+    { nombre: "Cabanyal y playa de la Malvarrosa", zona: "Poblados marítimos", texto: "Casitas de fachadas de azulejo, paseo marítimo y el mejor sitio para una paella frente al mar." },
+    { nombre: "La Albufera y El Palmar", zona: "A 20 min", texto: "Paseo en barca al atardecer por el lago y arroz en El Palmar, el pueblo de los arroces." }
+  ],
+  dondeComer: [
+    { nombre: "Casa Carmela", zona: "Malvarrosa", texto: "Paella a leña desde 1922. Reservad con tiempo y pedid la valenciana por encargo." },
+    { nombre: "Bodega Casa Montaña", zona: "Cabanyal", texto: "Tapas y vinos en una bodega de 1836. Muy de aquí." },
+    { nombre: "Central Bar", zona: "Mercado Central", texto: "Tapas y bocadillos de Ricard Camarena dentro del mercado. Sin reserva y solo hasta media tarde." },
+    { nombre: "Horchatería Santa Catalina", zona: "Ciutat Vella", texto: "Horchata con fartons en una horchatería con más de dos siglos de historia." },
+    { nombre: "Vaqueta Gastro Mercat", zona: "Frente al Mercado Central", texto: "Restaurante escondido detrás de una verdulería: arroces, carnes maduradas y hasta barra de sushi." },
+    { nombre: "Los Gómez San Vicente", zona: "Ciutat Vella", texto: "Cocina valenciana de siempre (puchero, arroces y tapas caseras) junto a la Plaza de la Reina. Tienen varios locales por el centro." },
+    { nombre: "Voltereta", zona: "Varios locales", texto: "Restaurantes temáticos donde cada uno te lleva a un sitio: Bali, Kioto, Manhattan o Casa. Reservad con antelación." },
+    { nombre: "Vermúdez", zona: "Ruzafa", texto: "Taberna para compartir tapas y tomar el vermut. No os vayáis sin probar la tarta de queso." }
+  ],
+
+  dressCode: {
+    intro: "Nos hace muchísima ilusión veros a todos muy guapos.",
+    grupos: [
+      { titulo: "Ellas", texto: "Nos encantan los looks de día: vestidos especiales, colores bonitos y conjuntos con los que os sintáis guapísimas. ¡Y las pamelas son más que bienvenidas!" },
+      { titulo: "Ellos", texto: "Apostamos por el traje clásico y elegante. Los tonos azul marino o gris siempre son un acierto." }
+    ],
+    cierre: [
+      "Y para rematar el look, mejor zapato de vestir que deportivas. Si por lo que sea necesitáis ir más cómodos, sin problema.",
+      "¡Tenemos muchísimas ganas de veros a todos guapísimos y celebrarlo juntos!"
+    ]
+  },
+
+  regaloTexto: [
+    "Lo que más ilusión nos hace es poder celebrar este día con vosotros. Pero si además os apetece hacernos un regalito, hemos pensado que una pequeña ayuda para nuestras próximas aventuras sería un regalo precioso.",
+    "Y es que la boda llega con casa nueva: estrenamos etapa en Barcelona, así que cualquier ayuda para nuestro nuevo hogar será más que bienvenida.",
+    "¡Prometemos invitaros a un buen puchero en casa!"
+  ],
+  iban: "ES85 1583 0001 1991 2371 6745",
+
+  preguntas: [
+    { p: "¿Habrá transporte?", r: "Sí: bus desde la iglesia hasta la masía y buses de vuelta tras la celebración, con varios horarios. Os daremos los detalles más adelante." },
+    { p: "¿Cuándo es mejor llegar a Valencia?", r: "La ceremonia es por la mañana, así que lo más cómodo es llegar el viernes por la noche." },
+    { p: "¿Puedo ir con niños?", r: [
+      "Nos hace muchísima ilusión compartir este día con todos vosotros y queremos que podáis disfrutarlo al máximo, sin preocupaciones y hasta que el cuerpo aguante.",
+      "Por eso, hemos decidido celebrar nuestra boda solo con adultos. Sabemos que puede suponer un pequeño esfuerzo de organización para algunas familias y os agradecemos muchísimo que lo entendáis.",
+      "En el caso de las mamás que estén dando el pecho a bebés menores de 5 meses, por supuesto, podrán venir acompañadas de ellos.",
+      "Y si tenéis cualquier duda o necesitáis comentarnos algo, no dudéis en escribirnos. Estaremos encantados de hablarlo con vosotros.",
+      "¡Tenemos muchísimas ganas de celebrarlo juntos!"
+    ] },
+    { p: "¿Hasta cuándo puedo confirmar?", r: "Os pedimos que nos confirméis vuestra asistencia antes del 15 de abril de 2027, un mes antes del gran día. Así tendremos tiempo de cerrar todos los detalles con la masía y que no falte de nada. ¡Gracias!" },
+    { p: "¿Tengo que avisar de alergias o dietas?", r: "¡Sí! Encontraréis un apartado para indicarlo en el formulario de confirmación, y se lo pasaremos al catering." }
+  ],
+
+  rsvpTexto: "Nos haría muchísima ilusión que estuvieras. Confírmanos tu asistencia antes de la fecha límite.",
+  rsvpEnlace: "https://docs.google.com/forms/d/e/1FAIpQLSeuZ-vbbQWXGBV_p85fzM8IMD1cUX6ebnFVx3B7qvKnty9o7w/viewform?usp=header",            // Google Forms o WhatsApp (https://wa.me/34XXXXXXXXX)
+  rsvpContactos: [
+    { nombre: "Pablo", tel: "667 09 73 32" },
+    { nombre: "Neus", tel: "630 46 71 60" }
+  ]
+};
+/* ===================================================================== */
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const val = (s, hint) => s && String(s).trim() ? esc(s) : `<span class="todo">${hint || "Por completar"}</span>`;
+const $ = id => document.getElementById(id);
+
+/* Portada */
+$("names").innerHTML = `${esc(BODA.novia)}<br>${esc(BODA.novio)}`;
+
+const f = new Date(BODA.fecha + "T" + (BODA.hora || "12:00"));
+const [y,m,d] = BODA.fecha.split("-");
+$("date-num").textContent = `${d} / ${m} / ${y}`;
+let fechaLarga = f.toLocaleDateString("es-ES", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+$("invite").innerHTML = val(BODA.invitacion);
+if (BODA.rsvpEnlace) { const h = $("hero-rsvp"); h.href = BODA.rsvpEnlace; h.target = "_blank"; h.rel = "noopener"; }
+$("foot").textContent = `${d} · ${m} · ${y}`;
+
+function tick(){
+  if (isNaN(f)) { $("count").hidden = true; return; }
+  const ms = Math.max(0, f - new Date());
+  const parts = [[Math.floor(ms/864e5),"días"],[Math.floor(ms/36e5)%24,"horas"],[Math.floor(ms/6e4)%60,"minutos"]];
+  $("count").innerHTML = parts.map(([n,l]) => `<li><b>${n}</b><span>${l}</span></li>`).join("");
+}
+tick(); setInterval(tick, 30000);
+
+/* Secciones */
+const secciones = [];
+const add = (id, titulo, html, menu) => secciones.push({id, titulo, html, menu: menu || titulo});
+
+add("historia", "Nuestra historia",
+  BODA.historia.map((p,i,a) => `<p class="${i===0 ? 'lead' : i===a.length-1 ? 'firma' : ''}">${val(p)}</p>`).join(""));
+
+add("programa", "El día",
+  `<ol class="timeline">${BODA.programa.map(e => `
+    <li><time>${val(e.hora,"--:--")}</time>
+      <div><h3>${esc(e.titulo)}</h3><p>${val(e.texto,"Detalle por completar")}</p></div></li>`).join("")}
+  </ol>`);
+
+add("como-llegar", "Cómo llegar",
+  `<div class="cards">${BODA.lugares.map(l => `
+    <div class="card"><span class="tag">${esc(l.tipo)}</span>
+      <h3>${val(l.nombre,"Nombre del sitio")}</h3>
+      <p>${val(l.direccion,"Dirección")}</p>
+      ${l.parking ? `<p class="parking"><span>Parking</span>${esc(l.parking)}${l.parkingMapa ? ` <a href="${esc(l.parkingMapa)}" target="_blank" rel="noopener">Ver parking</a>` : ""}</p>` : ""}
+      ${l.mapa ? `<a class="link" href="${esc(l.mapa)}" target="_blank" rel="noopener">Abrir en Google Maps</a>` : ""}
+    </div>`).join("")}</div>
+   <div style="margin-top:24px">${BODA.transporte.map(t => `<p>${esc(t)}</p>`).join("")}</div>`);
+
+const mapa = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q + ", Valencia");
+const lista = items => `<ul class="sitios">${items.map(i => `
+    <li>${i.zona ? `<span class="tag">${esc(i.zona)}</span>` : ""}<h4>${esc(i.nombre)}</h4><p>${esc(i.texto)}</p>
+    <a class="link" href="${mapa(i.nombre)}" target="_blank" rel="noopener">Ver en el mapa</a></li>`).join("")}</ul>`;
+
+add("alojamiento", "Dónde dormir",
+  `<p>${esc(BODA.alojamientoTexto)}</p>
+   ${BODA.alojamientoZonas.map(z => `
+     <h3 class="sub">${esc(z.zona)}</h3>
+     ${z.texto ? `<p class="zona-txt">${esc(z.texto)}</p>` : ""}
+     ${lista(z.hoteles)}`).join("")}
+   <div class="nota">${BODA.alojamientoNota.map(t => `<p>${esc(t)}</p>`).join("")}</div>`);
+
+add("valencia", "Valencia",
+  `<p>Si os quedáis el fin de semana, aquí van nuestros imprescindibles.</p>
+   <h3 class="sub">Qué ver</h3>${lista(BODA.queVer)}
+   <h3 class="sub">Dónde comer</h3>${lista(BODA.dondeComer)}`);
+
+add("dress-code", "Dress code",
+  `<p class="lead">${esc(BODA.dressCode.intro)}</p>
+   <div class="dress">${BODA.dressCode.grupos.map(g => `<div><span class="tag">${esc(g.titulo)}</span><p>${esc(g.texto)}</p></div>`).join("")}</div>
+   ${BODA.dressCode.cierre.map((t,i,a) => `<p class="${i===a.length-1 ? 'firma' : ''}">${esc(t)}</p>`).join("")}`);
+
+add("regalo", "Si queréis tener un detalle…",
+  `${BODA.regaloTexto.map((t,i,a) => `<p class="${i===a.length-1 ? 'firma' : ''}">${esc(t)}</p>`).join("")}
+   <div class="iban"><code>${val(BODA.iban,"IBAN por completar")}</code>
+   ${BODA.iban ? `<button class="btn-line" id="copy">Copiar</button>` : ""}</div>`);
+
+add("preguntas", "Preguntas",
+  BODA.preguntas.map(q => `<details><summary>${esc(q.p)}</summary>${Array.isArray(q.r) ? q.r.map(t => `<p>${esc(t)}</p>`).join("") : `<p>${val(q.r)}</p>`}</details>`).join(""));
+
+$("main").innerHTML = secciones.map(s => `
+  <section id="${s.id}">
+    <div class="sec-head"><h2>${s.titulo}</h2></div>
+    <div class="sec-body">${s.html}</div>
+  </section>`).join("");
+
+$("nav").innerHTML = secciones.map(s => `<li><a href="#${s.id}">${s.menu}</a></li>`).join("")
+  + `<li><a href="#confirmar">Contacto</a></li>`;
+
+/* Confirmación */
+$("rsvp-btn").innerHTML = BODA.rsvpEnlace
+  ? `<a class="cta" href="${esc(BODA.rsvpEnlace)}" target="_blank" rel="noopener">Confirmar asistencia</a>`
+  : "";
+$("rsvp-contact").innerHTML = `<span class="contact-lbl">Para cualquier cosa, escribidnos</span>` +
+  BODA.rsvpContactos.map(c => `<a href="https://wa.me/34${c.tel.replace(/\s/g,"")}" target="_blank" rel="noopener"><b>${esc(c.nombre)}</b> ${esc(c.tel)}</a>`).join("");
+
+const copy = $("copy");
+if (copy) copy.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(BODA.iban.replace(/\s/g,"")); copy.textContent = "¡Copiado!"; }
+  catch(e){ copy.textContent = "Selecciónalo y copia"; }
+  setTimeout(() => copy.textContent = "Copiar", 2200);
+});
+</script>
+</body>
+</html>
